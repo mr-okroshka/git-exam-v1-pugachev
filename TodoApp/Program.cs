@@ -17,6 +17,8 @@ public class Task
 {
     public Task(int id, string title)
     {
+        if (string.IsNullOrWhiteSpace(title))
+            throw new ArgumentException("Title cannot be empty!");
         Id = id;
         Title = title;
         Done = false;
