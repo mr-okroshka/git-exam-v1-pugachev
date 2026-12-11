@@ -1,0 +1,29 @@
+﻿public class Programm
+{
+    private static readonly List<Task> tasks = new List<Task>();
+    private static int nextId = 1;
+    public static void Main(string[] args)
+    {
+        Console.WriteLine("Крутой список задач!");
+    }
+
+    public static void AddTask(string title)
+    {
+        tasks.Add(new Task(nextId++, title));
+    }
+}
+
+public class Task
+{
+    public Task(int id, string title)
+    {
+        Id = id;
+        Title = title;
+        Done = false;
+    }
+
+    public int Id {  get; private set; }
+    public string Title { get; private set; } 
+    public bool Done { get; set; }
+
+}
